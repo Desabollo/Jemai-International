@@ -48,18 +48,19 @@ Deliverables produced from the historical files in this repository:
 ### 4. Bedroom rearrangement study (space and airflow)
 **`04_Room_Rearrangement_Options_Jemai.docx`** + **`04_plans/`**
 
-The room video was reviewed frame by frame (15 frames sampled across the 39-second pan) and redrawn as a measured-style plan. The study finds five problems, none of which is floor area: the 1.60 m window is sealed by a full-length curtain that rests on the pillows, the TV dresser stands inside the entrance door swing, the two beds leave 0.55 m slots too narrow to use, the only storage is an open shelving column that overflows onto door fronts, and the fan is boxed in behind crates while both air conditioners discharge onto furniture.
+Built on the measured room: **168 × 120 in (14 × 10 ft = 13.0 m²)**, one **72 × 72 in** bed, one **84 × 22 in** wardrobe at 90 in high, one window, one AC, one TV stand, one bathroom door, and an entrance door that swings into the room. `Room video.mp4` was reviewed frame by frame to establish where things stand; nothing is measured off the video.
 
-Three options follow, each with a drawn plan, a numbered key, and space / airflow / cost / effort / trade-off tables:
+The finding is that the room is not short of floor — 8.1 m² of it is clear — but the real constraint is the wardrobe: 84 in of the 120 in west wall, so 84 + 72 > 120 and the bed has nowhere to go except under the window. Six problems are set out in order, the last being that a single window means single-sided ventilation, where the door is the only second opening.
 
-| | Option 1 — Clear the aisle | Option 2 — One bed, real space | Option 3 — L-shape, big window free |
+| | Option 1 — Reset | Option 2 — Turn the bed | Option 3 — Free the room |
 |---|---|---|---|
-| Keeps | both beds | one bed (or a 1.20 m double) | both beds |
-| Gains | 2.9 m² aisle, clear door | 2.4 m², both windows free | 3.7 m², the big window free |
-| Cost band | ₦0–25k | ₦0–400k | ₦15–60k |
-| Effort | one afternoon | one day | two to three hours |
+| What moves | nothing but the TV and the fan | the bed, 90° into the NE corner | the wardrobe to the south wall |
+| Window | top pane only | sash clears the headboard | 100% clear |
+| Largest clear floor | 4.80 m² | 5.73 m² | **6.19 m²** (+29%) |
+| Trade-off | headboard still blocks the sash | TV watched at an angle | 22 in in front of the wardrobe doors |
+| Cost / effort | ₦40–90k · one afternoon | ₦55–115k · one day | ₦95–195k · 1–2 days, two people |
 
-Dimensions are assumed (3.40 × 3.30 m) because the video carries no measurements — the study says so and lists the three measurements to take before anything is bought. `build/room_plans.py` regenerates the four drawings, so sending back real dimensions is a one-line change.
+Each option has a scaled plan with numbered pins and its key set as document text, a what-moves / what-you-gain / what-it-costs-you table, and a comparison in §5 with a recommendation. Appendix B states every assumption — window and AC positions read from the video, sill and headboard heights typical rather than measured — and lists the six checks to make before anything is drilled.
 
 ## How to regenerate
 
@@ -71,6 +72,7 @@ python3 build_journal.py      # deliverable 2 engine + 2025 worked example
 python3 parse_statement.py    # parse the 2026 statement PDF -> /home/user/work/stmt2026.json
 python3 build_journal_2026.py # deliverable 2 actual 2026 journal (02e-02i)
 python3 build_guide.py        # deliverable 3
+python3 extract_frames.py     # stills for deliverable 4 (needs av + pillow; no ffmpeg on this box)
 python3 build_room_options.py # deliverable 4 (draws the plans, then the document)
 ```
 
