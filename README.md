@@ -8,6 +8,7 @@ Deliverables produced from the historical files in this repository:
 | `Jemai_International_Master_Workbook_2024-2025.xlsx` | 35-tab audit working paper: 1,226 valued bank transactions (Access Bank A/C 1854793470, 31-May-2024 → 31-Dec-2025), trial balances, tax computations, corrections log, 24-point exception dashboard |
 | `Jemai Int'nal 2024 AFS-Final-signed31102026.pdf` | Signed FY2024 audited financial statements |
 | `Jemai Int'nal 2025 AFS-Final-signed31102026.pdf` | Signed FY2025 audited financial statements |
+| `Room video.mp4` | 39-second phone pan of a staff bedroom (392 × 848, 1,179 frames) — the basis of deliverable 4 |
 | `August to October 2026 Statement.pdf` | Access Bank A/C 1854793470, 26 pages, 01-Aug-2026 → 31-Oct-2026: opening N24,954,074.00, withdrawals N74,373,993.97, deposits N51,225,487.00, closing N1,805,567.88 |
 
 ## Deliverables (`/deliverables`)
@@ -44,6 +45,22 @@ Deliverables produced from the historical files in this repository:
 ### 3. Zoho Books Premium setup guide
 **`03_Zoho_Books_Premium_Setup_Guide_Jemai_International.docx`** — 26 sections, ~9,800 words, 44 tables. Covers organisation settings, chart import, opening balances, bank feeds and the priority order of bank rules, contacts and related-party discipline, projects and budgets, the sales and purchase cycles, WHT, payroll, tax configuration, approvals and roles, the IFRS reporting pack, a six-week go-live plan, close checklists, controls, risks and five appendices (sign-off checklist, tax parameters to confirm, opening trial balance, journal import field map, document request list).
 
+### 4. Bedroom rearrangement study (space and airflow)
+**`04_Room_Rearrangement_Options_Jemai.docx`** + **`04_plans/`**
+
+The room video was reviewed frame by frame (15 frames sampled across the 39-second pan) and redrawn as a measured-style plan. The study finds five problems, none of which is floor area: the 1.60 m window is sealed by a full-length curtain that rests on the pillows, the TV dresser stands inside the entrance door swing, the two beds leave 0.55 m slots too narrow to use, the only storage is an open shelving column that overflows onto door fronts, and the fan is boxed in behind crates while both air conditioners discharge onto furniture.
+
+Three options follow, each with a drawn plan, a numbered key, and space / airflow / cost / effort / trade-off tables:
+
+| | Option 1 — Clear the aisle | Option 2 — One bed, real space | Option 3 — L-shape, big window free |
+|---|---|---|---|
+| Keeps | both beds | one bed (or a 1.20 m double) | both beds |
+| Gains | 2.9 m² aisle, clear door | 2.4 m², both windows free | 3.7 m², the big window free |
+| Cost band | ₦0–25k | ₦0–400k | ₦15–60k |
+| Effort | one afternoon | one day | two to three hours |
+
+Dimensions are assumed (3.40 × 3.30 m) because the video carries no measurements — the study says so and lists the three measurements to take before anything is bought. `build/room_plans.py` regenerates the four drawings, so sending back real dimensions is a one-line change.
+
 ## How to regenerate
 
 ```bash
@@ -54,6 +71,7 @@ python3 build_journal.py      # deliverable 2 engine + 2025 worked example
 python3 parse_statement.py    # parse the 2026 statement PDF -> /home/user/work/stmt2026.json
 python3 build_journal_2026.py # deliverable 2 actual 2026 journal (02e-02i)
 python3 build_guide.py        # deliverable 3
+python3 build_room_options.py # deliverable 4 (draws the plans, then the document)
 ```
 
 `build/journal_rules.py` holds the 110 rules of the reusable engine (2025 worked example); `build/journal_rules_2026.py` holds the 2026 rule set, including the explicit payee overrides that settle the judgement calls in the real statement. Edit and re-run to change either.
