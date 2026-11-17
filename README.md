@@ -62,10 +62,35 @@ The finding is that the room is not short of floor — 8.1 m² of it is clear �
 
 Each option has a scaled plan with numbered pins and its key set as document text, a what-moves / what-you-gain / what-it-costs-you table, and a comparison in §5 with a recommendation. Appendix B states every assumption — window and AC positions read from the video, sill and headboard heights typical rather than measured — and lists the six checks to make before anything is drilled.
 
+### 5. Zoho Books bank statement upload, Aug–Oct 2026
+**`05_Zoho_Bank_Statement_Import_Aug-Oct_2026.csv`**
+
+The Aug–Oct 2026 Access Bank statement, laid out in Zoho's own bank statement template (`sample_bankstatement.xls`): **Date · Withdrawals · Deposits · Payee · Description · Reference Number**, one row per printed bank line, **716 rows**.
+
+| Control | Amount |
+|---|---|
+| Opening balance, 1 Aug 2026 | 24,954,074.00 |
+| Total withdrawals (as written) | 78,374,208.97 |
+| Total deposits (as written) | 55,225,702.00 |
+| Net movement | −23,148,506.97 |
+| **Closing balance after import** | **1,805,567.03** |
+| Printed on the statement | 1,805,567.88 |
+| Difference | −0.85 — inside the bank's own balance column, not in this file |
+
+Three things in the file are deliberate and worth knowing before it is uploaded:
+
+- **All 716 lines are carried, including the failed IG-Ads / Marketing-Ads transfers and their reversals.** They net to zero (₦8,000,430.00 out and back) but the bank shows them, so the statement does too — otherwise the imported balance jumps on 20 September.
+- **The 12 reversal lines are written as deposits, not negative withdrawals.** Access prints them as a negative in the Debit column; the importer would reject that, and it is money coming back in either way.
+- **Payee is filled on 307 of 716 rows only.** A blank is better than a junk contact: bank charges, stamp duty and unattributable transfers are left empty, and "Jemai International Limted" (the bank's spelling) is normalised to the company's own name.
+
+Reference Number is `BKS26-0001…0716` in statement order — the bank prints no per-line reference, and a sequential one lets any line be found again without paging through 40 pages of PDF. The posting journal in deliverable 2 numbers the 692 economic lines `STM26-####`; the two prefixes are deliberately different so the files never look interchangeable.
+
+**Import once, not twice.** Upload this file into *Banking → the Access Bank account → import statement*, then **match** each line to the postings already in the journal (deliverable 2) rather than categorising it again. Importing both the journal and this statement, and then categorising, is the classic way to double the bank balance. The 24 failed-transfer lines have no journal counterpart — ignore them as a pair; they net to zero.
+
 ## How to regenerate
 
 ```bash
-pip install openpyxl xlsxwriter python-docx
+pip install openpyxl xlsxwriter python-docx pdfplumber matplotlib av pillow xlrd
 cd build
 python3 build_coa_xlsx.py     # deliverable 1
 python3 build_journal.py      # deliverable 2 engine + 2025 worked example
@@ -74,6 +99,7 @@ python3 build_journal_2026.py # deliverable 2 actual 2026 journal (02e-02i)
 python3 build_guide.py        # deliverable 3
 python3 extract_frames.py     # stills for deliverable 4 (needs av + pillow; no ffmpeg on this box)
 python3 build_room_options.py # deliverable 4 (draws the plans, then the document)
+python3 build_bank_import_2026.py  # deliverable 5 (statement PDF -> Zoho bank upload CSV)
 ```
 
 `build/journal_rules.py` holds the 110 rules of the reusable engine (2025 worked example); `build/journal_rules_2026.py` holds the 2026 rule set, including the explicit payee overrides that settle the judgement calls in the real statement. Edit and re-run to change either.
